@@ -190,7 +190,7 @@ def register_job_routes(app: FastAPI, authenticated_account):
     def open_openings():
         return execute(
             supabase.table("job_opening").select(
-                "opening_id,company_name,title,description,questions,created_at"
+                "opening_id,company_name,title,description,questions,created_at,application_deadline"
             ).eq("status", "open").order("created_at", desc=True),
             "Unable to load open jobs. Please try again.",
         )
@@ -210,7 +210,7 @@ def register_job_routes(app: FastAPI, authenticated_account):
     def open_opening(opening_id: UUID):
         rows = execute(
             supabase.table("job_opening").select(
-                "opening_id,company_name,title,description,questions,created_at"
+                "opening_id,company_name,title,description,questions,created_at,application_deadline"
             ).eq("opening_id", str(opening_id)).eq("status", "open"),
             "Unable to load this job. Please try again.",
         )

@@ -147,6 +147,12 @@ export default function JobOpeningPage() {
       <article className="job-detail">
         <p className="job-company">{opening.company_name}</p>
         <h1>{opening.title}</h1>
+        <p className="job-dates">
+          Posted {new Date(opening.created_at).toLocaleDateString()}
+          {opening.application_deadline
+            ? ` · Apply by ${new Date(opening.application_deadline).toLocaleDateString()}`
+            : null}
+        </p>
         <p className="job-description">{opening.description}</p>
         {error && <p className="jobs-error" role="alert">{error}</p>}
         <h2>Application questions</h2>

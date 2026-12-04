@@ -2,7 +2,7 @@
   {
     "id": "yc-90",
     "name": "AgileMD",
-    "description": "Predictive analytics and clinical pathways for hospitals ",
+    "description": "Predictive analytics and clinical pathways for hospitals",
     "industry": "Healthcare",
     "industries": [
       "Healthcare",
@@ -19,7 +19,17 @@
       "yc_id": 90,
       "yc_batch": "Summer 2011",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/agilemd"
+        ],
+        "reason": "Remove trailing whitespace"
+      }
     }
   },
   {
@@ -117,7 +127,7 @@
   {
     "id": "yc-347",
     "name": "Buxfer",
-    "description": "Buxfer helps you make better spending decisions by making it easy to…",
+    "description": "Personal finance software for tracking accounts, budgets, spending, and investments.",
     "industry": "Fintech",
     "industries": [
       "Fintech",
@@ -134,7 +144,17 @@
       "yc_id": 347,
       "yc_batch": "Winter 2007",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.buxfer.com/about/"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
@@ -163,7 +183,7 @@
   {
     "id": "yc-32",
     "name": "CleverDeck",
-    "description": "Collaborate with an artist to commission original artwork you'll live…",
+    "description": "A spaced-repetition flashcard app for learning foreign-language vocabulary.",
     "industry": "Education",
     "industries": [
       "Education"
@@ -179,13 +199,23 @@
       "yc_id": 32,
       "yc_batch": "Winter 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/cleverdeck"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
     "id": "yc-1434",
     "name": "DemocracyOS",
-    "description": "Online space for deliberation, policy making and democratic…",
+    "description": "An online platform for discussing and voting on political proposals.",
     "industry": "Government",
     "industries": [
       "Government"
@@ -201,13 +231,23 @@
       "yc_id": 1434,
       "yc_batch": "Winter 2015",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/democracyos"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
     "id": "yc-417",
     "name": "Eligible",
-    "description": "Insurance Billing APIs for Healthcare Businesses ",
+    "description": "Insurance Billing APIs for Healthcare Businesses",
     "industry": "Healthcare",
     "industries": [
       "Healthcare",
@@ -224,7 +264,17 @@
       "yc_id": 417,
       "yc_batch": "Summer 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/eligible"
+        ],
+        "reason": "Remove trailing whitespace"
+      }
     }
   },
   {
@@ -276,7 +326,7 @@
   {
     "id": "yc-639",
     "name": "GBatteries",
-    "description": "Enabling li-ion batteries to charge ultra fast without compromising…",
+    "description": "Technology for fast-charging lithium-ion batteries while preserving battery life.",
     "industry": "Industrials",
     "industries": [
       "Industrials",
@@ -293,7 +343,17 @@
       "yc_id": 639,
       "yc_batch": "Winter 2014",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/gbatteries"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
@@ -368,7 +428,7 @@
   {
     "id": "yc-405",
     "name": "HealthSherpa",
-    "description": "Private sector Healthcare.gov. ",
+    "description": "Private sector Healthcare.gov.",
     "industry": "Healthcare",
     "industries": [
       "Healthcare",
@@ -385,7 +445,17 @@
       "yc_id": 405,
       "yc_batch": "Summer 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/healthsherpa"
+        ],
+        "reason": "Remove trailing whitespace"
+      }
     }
   },
   {
@@ -420,7 +490,7 @@
       "B2B",
       "Recruiting and Talent"
     ],
-    "location": "New York City, NY, USA; New York, NY, USA",
+    "location": "New York City, NY, USA",
     "website": "http://hireart.com",
     "funding_round": null,
     "source": {
@@ -431,7 +501,17 @@
       "yc_id": 14,
       "yc_batch": "Winter 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "location"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/hireart"
+        ],
+        "reason": "Deduplicate equivalent New York city labels"
+      }
     }
   },
   {
@@ -483,7 +563,7 @@
   {
     "id": "yc-105",
     "name": "LeadGenius",
-    "description": "LeadGenius is an account-based marketing and lead generation…",
+    "description": "Custom business-contact data for sales and marketing teams.",
     "industry": "B2B",
     "industries": [
       "B2B",
@@ -500,13 +580,23 @@
       "yc_id": 105,
       "yc_batch": "Summer 2011",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/leadgenius"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
     "id": "yc-259",
     "name": "Lingt",
-    "description": "Lingt provided a web-based platform for learning languages leveraging…",
+    "description": "Tools for teachers to create and manage online speaking assignments.",
     "industry": "Education",
     "industries": [
       "Education"
@@ -522,13 +612,23 @@
       "yc_id": 259,
       "yc_batch": "Summer 2009",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/lingt"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
     "id": "yc-16",
     "name": "Medigram",
-    "description": "We are making a HIPAA-compliant, Groupme app for doctors to…",
+    "description": "Secure messaging and workflow tools for healthcare professionals.",
     "industry": "Healthcare",
     "industries": [
       "Healthcare",
@@ -545,13 +645,23 @@
       "yc_id": 16,
       "yc_batch": "Winter 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/medigram"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
     "id": "yc-62",
     "name": "Medmonk",
-    "description": "A tool for pharmacists to find funding for patients who are unable to…",
+    "description": "A platform helping pharmacists connect patients with financial assistance for medications.",
     "industry": "Healthcare",
     "industries": [
       "Healthcare",
@@ -568,7 +678,17 @@
       "yc_id": 62,
       "yc_batch": "Winter 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/medmonk"
+        ],
+        "reason": "Complete source-supported description"
+      }
     }
   },
   {
@@ -715,7 +835,7 @@
       "Real Estate and Construction",
       "Housing and Real Estate"
     ],
-    "location": "New York City, NY, USA; New York, NY, USA",
+    "location": "New York City, NY, USA",
     "website": "http://renthop.com",
     "funding_round": null,
     "source": {
@@ -726,7 +846,17 @@
       "yc_id": 258,
       "yc_batch": "Summer 2009",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "location"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/renthop"
+        ],
+        "reason": "Deduplicate equivalent New York city labels"
+      }
     }
   },
   {
@@ -784,7 +914,7 @@
       "Consumer",
       "Apparel and Cosmetics"
     ],
-    "location": "New York City, NY, USA; New York, NY, USA",
+    "location": "New York City, NY, USA",
     "website": "http://shoptiques.com",
     "funding_round": null,
     "source": {
@@ -795,7 +925,17 @@
       "yc_id": 31,
       "yc_batch": "Winter 2012",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "location"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/shoptiques"
+        ],
+        "reason": "Deduplicate equivalent New York city labels"
+      }
     }
   },
   {
@@ -1006,7 +1146,7 @@
   {
     "id": "yc-563",
     "name": "True Link",
-    "description": "Financial Services for Financial Caregivers. ",
+    "description": "Financial Services for Financial Caregivers.",
     "industry": "Fintech",
     "industries": [
       "Fintech"
@@ -1022,7 +1162,17 @@
       "yc_id": 563,
       "yc_batch": "Summer 2013",
       "status_at_retrieval": "Active",
-      "retrieved_at": "2026-11-09"
+      "retrieved_at": "2026-11-09",
+      "editorial_review": {
+        "reviewed_at": "2026-12-04",
+        "fields": [
+          "description"
+        ],
+        "references": [
+          "https://www.ycombinator.com/companies/true-link"
+        ],
+        "reason": "Remove trailing whitespace"
+      }
     }
   },
   {

@@ -167,9 +167,12 @@ export default function StartupPage() {
                     <li key={role.opening_id}>
                       <Link className="startup-role" to={`/jobs/${role.opening_id}`}>
                         <span className="startup-role-title">{role.title}</span>
-                        {role.location ? (
-                          <span className="startup-role-meta">{role.location}</span>
-                        ): null}
+                        <span className="startup-role-meta">
+                        {[
+                          role.location,
+                          role.application_deadline && `Apply by ${new Date(role.application_deadline).toLocaleDateString()}`,
+                        ].filter(Boolean).join(" · ")}
+                      </span>
                       </Link>
                     </li>
                   ))}

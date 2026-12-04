@@ -17,16 +17,30 @@ function safeHttpsUrl(value, requiredHost) {
 }
 
 function OpenRoles({ roles }) {
-  if (!roles.length) return <p className="profile-empty">No open roles right now.</p>;
+  if (!roles?.length) return <p className="profile-empty">No open roles right now.</p>;
   return (
     <ul className="account-list">
       {roles.map((role) => {
         const applyUrl = safeHttpsUrl(role.application_url);
         return (
-          <li key={role.job_id}>
-            <h3>{role.title}</h3>
-            <p>{[role.location, role.application_deadline && `Apply by ${role.application_deadline}`].filter(Boolean).join(" · ")}</p>
-            {applyUrl && <a href={applyUrl} target="_blank" rel="noreferrer">Apply ↗</a>}
+          <li key={role.opening_id}>
+            <h3>
+              <Link to={`/jobs/${role.opening_id}`}>{role.title}</Link>
+            </h3>
+            <p>
+              {[
+                role.location,
+                role.application_deadline &&
+                  `Apply by ${new Date(role.application_deadline).toLocaleDateString()}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            {applyUrl && (
+              <a href={applyUrl} target="_blank" rel="noreferrer">
+                Apply externally ↗
+              </a>
+            )}
           </li>
         );
       })}

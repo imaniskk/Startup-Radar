@@ -115,3 +115,22 @@ Edit profile & account opens `/account/edit`, which retains profile/settings and
 Run `backend/migrations/20261109_03_bio_public_collections.sql` once in Supabase SQL Editor as postgres. It adds a bio (maximum 500 characters) and exposes industry interests and saved-startup metadata through the existing public profile view. This makes existing selections public for all applicants, as requested. The underlying interest/save tables retain owner-only RLS; visitors read the explicit public view and cannot change selections. The private location/address and resume paths remain excluded. This migration also includes the public-view access repair; the original empty-database migration must not be rerun.
 
 Edit the bio under Edit profile & account. It appears below the candidate name in place of the old generic tagline. Visitors can view saved startups and interest tags; only the owner sees edit/remove controls. Apply the migration before using profile editing, since the API now reads the new bio column.
+## Startup Directory — Vritti
+
+The directory loads startup metadata from Supabase through FastAPI.
+The verified dataset contains 50 YC startups, 10 fictional demo startups,
+and one founder-created startup.
+
+Fifteen targeted metadata corrections were applied using
+backend/startup_data_cleanup.sql. Cards display the existing last_updated
+timestamp in UTC. Unknown funding information remains unverified.
+
+View Jobs calls GET /startups/{startup_id}/jobs. Each demo startup has
+three clearly labeled fictional internships. Supabase permits anonymous
+SELECT access to open, unexpired listings belonging to visible startups;
+private application records remain separate.
+
+Verification: all 30 demo jobs matched the fixture and displayed through
+the API and browser. Collapse, error/retry, and timestamp display worked.
+Six directory endpoint tests, the frontend build, and lint passed.
+Existing lint and bundle-size warnings remain.

@@ -223,6 +223,15 @@ export default function FounderJobsPage() {
           <label>Job description
             <textarea value={description} onChange={(event) => setDescription(event.target.value)} maxLength={10000} required />
           </label>
+          <label className="deadline-field">
+            Application deadline
+            <input
+              type="date"
+              value={deadline}
+              onChange={(event) => setDeadline(event.target.value)}
+            />
+            <span className="field-hint">Optional. Leave blank if there’s no cutoff.</span>
+          </label>
           <div className="opening-questions">
             <h3>Application questions</h3>
             <p>Add optional or required questions for applicants. Resume and transcript PDFs are optional.</p>
@@ -259,9 +268,22 @@ export default function FounderJobsPage() {
         {openings.map((opening) => (
           <article className="job-card founder-opening" key={opening.opening_id}>
             <div className="opening-title-row">
-              <div><p className="job-company">{opening.company_name}</p><h3>{opening.title}</h3></div>
+              <div>
+                <p className="job-company">{opening.company_name}</p>
+                <h3>{opening.title}</h3>
+              </div>
               <span className={`opening-state state-${opening.status}`}>{opening.status}</span>
             </div>
+            <p className="job-dates">
+              {[
+                opening.location,
+                opening.application_deadline && 
+                `Apply by ${new Date(opening.application_deadline).toLocaleDateString()}`,
+               
+              ]
+              .filter(Boolean)
+              .join(" · ")}
+            </p>
             <p>{opening.description}</p>
             <div className="opening-actions">
               <button className="account-button account-button-secondary" type="button" disabled={busy} onClick={() => changeOpeningStatus(opening)}>

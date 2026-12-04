@@ -15,6 +15,7 @@ from account_routes import register_account_routes
 from career_chatbot_routes import register_career_chatbot_routes
 from founder_routes import register_founder_routes
 from job_routes import register_job_routes
+from startup_directory_routes import is_demo_startup, register_startup_directory_routes
 
 app = FastAPI()
 logger = logging.getLogger(__name__)
@@ -87,7 +88,7 @@ def get_startups():
     response = supabase.table("startup").select(
         "*, startup_industry(industry_id, industry:industry(industry_id, name))"
         ).execute()
-    return response.data
+    return [{**record, "is_demo": is_demo_startup(record)} for record in response.data]
 
 @app.get("/semantic-search")
 def semantic_search(query: str):
@@ -201,3 +202,4 @@ register_account_routes(app, authenticated_account)
 register_career_chatbot_routes(app, authenticated_account)
 register_founder_routes(app, authenticated_account)
 register_job_routes(app, authenticated_account)
+register_startup_directory_routes(app, supabase)

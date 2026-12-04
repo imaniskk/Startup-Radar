@@ -111,3 +111,21 @@
   .jobs-header h1, .job-detail h1 { font-size: 30px; }
   .job-card, .job-detail { padding: 16px; }
 }
+
+.deadline-field > input[type="date"] {
+  max-width: 220px;
+  min-height: 44px;
+  color: var(--heading-color);
+  color-scheme: light;
+}
+
+.deadline-field > input[type="date"]:focus {
+  outline: none;
+  border-color: var(--heading-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--heading-color) 18%, transparent);
+}
+
+.deadline-field > input[type="date"]:not(:focus):invalid,
+.deadline-field > input[type="date"]:placeholder-shown {
+  color: var(--text-muted);
+}

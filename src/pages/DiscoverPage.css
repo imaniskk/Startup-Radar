@@ -12,6 +12,12 @@
   color: var(--text-muted);
 }
 
+.startup-updated {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
 .search-panel {
   background-color: white;
   padding: 25px;

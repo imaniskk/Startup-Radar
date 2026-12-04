@@ -3,6 +3,7 @@ import { Link, useOutletContext } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthProvider";
 import previewStartups from "../data/startups_seed.json";
+import StartupJobs from "../components/StartupJobs";
 import "./DiscoverPage.css";
 import "./ProfilePage.css";
 
@@ -55,6 +56,7 @@ export default function DiscoverPage() {
     return {
       ...startup,
       id: startup.startup_id ?? startup.id,
+      is_demo: Boolean(startup.is_demo) || ((startup.name ?? "").startsWith("[DEMO] ") && (startup.description ?? "").startsWith("[DEMO] ")),
       funding_round:
         startup.funding_round ?? startup.seed_round ?? null,
       industries,
@@ -306,6 +308,9 @@ export default function DiscoverPage() {
   // Display a startup card
   function renderStartupCard(startup, preview = false) {
     const isSaved = savedStartups.includes(startup.id);
+    const updatedAt = typeof startup.last_updated === "string"
+      ? new Date(startup.last_updated)
+      : null;
 
     const cardContent = (
       <>
@@ -317,6 +322,8 @@ export default function DiscoverPage() {
         <p className="startup-description">
           {startup.description}
         </p>
+
+        {startup.is_demo && <p className="demo-badge">Demo startup · Fictional jobs</p>}
 
         <div className="interest-tags">
           {(startup.industries ?? [startup.industry])
@@ -333,6 +340,19 @@ export default function DiscoverPage() {
         <p>
           🚀 Funding Stage:{" "}
           {startup.funding_round ?? "Not verified"}
+        </p>
+
+        <p className="startup-updated">
+          Startup record updated:{" "}
+          {updatedAt && !Number.isNaN(updatedAt.getTime()) ? (
+            <time dateTime={updatedAt.toISOString()}>
+              {updatedAt.toLocaleString("en-US", {
+                dateStyle: "medium",
+                timeStyle: "short",
+                timeZone: "UTC",
+              })}{" "}UTC
+            </time>
+          ) : "Not available"}
         </p>
 
         {startup.match_score > 0 && (
@@ -377,6 +397,9 @@ export default function DiscoverPage() {
               ? "♥ Saved!"
               : "♡ Save Startup"}
           </button>
+          {!preview && (
+            <StartupJobs startupId={startup.id} startupName={startup.name} isDemo={Boolean(startup.is_demo)} />
+          )}
         </div>
       </div>
     );
