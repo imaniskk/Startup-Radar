@@ -16,6 +16,7 @@ import ApplicationsPage from "./pages/ApplicationsPage";
 import FounderJobsPage from "./pages/FounderJobsPage";
 import StartupEditorPage from "./pages/StartupEditorPage";
 import StartupPage from "./pages/StartupPage";
+import CareerChatbotPage from "./pages/CareerChatbotPage";
 import "./App.css";
 
 function AppLayout() {
@@ -65,6 +66,7 @@ export default function App() {
             <Route path="jobs" element={<JobsPage />} />
             <Route path="jobs/:openingId" element={<JobOpeningPage />} />
             <Route path="applications" element={<ApplicationsPage />} />
+            <Route path="career-chatbot" element={<CareerChatbotPage />} />
             <Route path="founder/jobs" element={<FounderJobsPage />} />
             <Route path="applicants/:userId" element={<PublicProfilePage />} />
             <Route path="founders/:userId" element={<FounderProfilePage />} />

@@ -23,7 +23,10 @@ export default function AccountNavigation() {
           {user.user_metadata?.account_type === "founder" ? (
             <Link className="account-button account-button-secondary" to="/founder/jobs">Manage jobs</Link>
           ) : (
-            <Link className="account-button account-button-secondary" to="/applications">Applications</Link>
+            <>
+              <Link className="account-button account-button-secondary" to="/applications">Applications</Link>
+              <Link className="account-button account-button-secondary" to="/career-chatbot">Career Chatbot</Link>
+            </>
           )}
           <Link className="account-button account-button-secondary" to="/account">My account</Link>
           <button className="account-button account-button-primary" onClick={logout} disabled={busy}>{busy ? "Logging out…" : "Log out"}</button>

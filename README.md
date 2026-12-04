@@ -7,15 +7,22 @@ React/Vite frontend, FastAPI backend, and Supabase/PostgreSQL.
 1. Install frontend dependencies with `npm ci`.
 2. Use a local Python environment and install `backend/requirements.txt`.
 3. Copy `backend/.env.example` to `backend/.env` and supply your Supabase URL and publishable key. Never commit `.env` files.
-4. Apply the account migration once; see [account schema setup](backend/migrations/README.md). Do not rerun an already applied migration.
-5. After the account and applicant tables exist, apply `backend/migrations/20261109_04_job_applications.sql` once in the Supabase SQL Editor as postgres. This creates the job/application tables, RLS policies, and private PDF bucket. Do not rerun an already applied migration.
-6. Start the backend from the repository root:
+4. To enable Career Chatbot, set `GEMINI_API_KEY` in `backend/.env`. The key stays on the backend; `GEMINI_MODEL` may be changed there if needed.
+5. Apply the account migration once; see [account schema setup](backend/migrations/README.md). Do not rerun an already applied migration.
+6. After the account and applicant tables exist, apply `backend/migrations/20261109_04_job_applications.sql` once in the Supabase SQL Editor as postgres. This creates the job/application tables, RLS policies, and private PDF bucket. Do not rerun an already applied migration.
+7. Start the backend from the repository root:
    ```sh
    backend/.venv/bin/python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
    ```
-7. Start the frontend with `npm run dev` and open the displayed URL.
+8. Start the frontend with `npm run dev` and open the displayed URL.
 
 The frontend defaults to `http://127.0.0.1:8000`. To change it, set `VITE_API_URL` in a root `.env.local` and restart Vite. Update backend CORS origins if hosting the frontend at another origin.
+
+## Career Chatbot
+
+Applicants can open Career Chatbot from the top navigation to search for external job postings with Google Search grounding and receive application tips. It does not draft full application answers or submit applications. The feature requires a Gemini API key in `backend/.env`; the key is never sent to the browser.
+
+Chat messages are sent to Gemini to generate replies. Applicants may optionally paste resume or application text and must check the consent box before that text is sent; it is sent only with that message and is not saved by Startup Radar. The chatbot does not access account profiles, uploaded files, or Startup Radar's in-app job openings. Search results may be incomplete or change, so applicants should verify each listing at its cited source.
 
 ## Authentication
 
