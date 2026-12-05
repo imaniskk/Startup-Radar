@@ -268,21 +268,17 @@ export default function FounderJobsPage() {
         {openings.map((opening) => (
           <article className="job-card founder-opening" key={opening.opening_id}>
             <div className="opening-title-row">
-              <div>
-                <p className="job-company">{opening.company_name}</p>
-                <h3>{opening.title}</h3>
-              </div>
+              <div><p className="job-company">{opening.company_name}</p><h3>{opening.title}</h3></div>
               <span className={`opening-state state-${opening.status}`}>{opening.status}</span>
             </div>
             <p className="job-dates">
               {[
                 opening.location,
-                opening.application_deadline && 
-                `Apply by ${new Date(opening.application_deadline).toLocaleDateString()}`,
-               
+                opening.application_deadline &&
+                  `Apply by ${new Date(opening.application_deadline).toLocaleDateString()}`,
               ]
-              .filter(Boolean)
-              .join(" · ")}
+                .filter(Boolean)
+                .join(" · ")}
             </p>
             <p>{opening.description}</p>
             <div className="opening-actions">
@@ -311,11 +307,28 @@ export default function FounderJobsPage() {
                       })}
                     </dl>
                     <ApplicationDocuments applicationId={application.application_id} token={session.access_token} />
-                    <label className="decision-control">Decision
-                      <select value={application.status} disabled={busy} onChange={(event) => changeDecision(opening.opening_id, application.application_id, event.target.value)}>
-                        {Object.entries(decisionLabels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-                      </select>
-                    </label>
+                    {application.status === "pending" ? (
+                      <label className="decision-control">
+                        Decision
+                        <select
+                          value=""
+                          disabled={busy}
+                          onChange={(event) =>
+                            changeDecision(opening.opening_id, application.application_id, event.target.value)
+                          }
+                        >
+                          <option value="" disabled>
+                            Choose…
+                          </option>
+                          <option value="accepted">Accepted</option>
+                          <option value="rejected">Rejected</option>
+                        </select>
+                      </label>
+                    ) : (
+                      <p className={`application-status status-${application.status}`}>
+                        {decisionLabels[application.status] || application.status}
+                      </p>
+                    )}
                   </article>
                 ))}
               </div>
@@ -328,3 +341,4 @@ export default function FounderJobsPage() {
     </main>
   );
 }
+
