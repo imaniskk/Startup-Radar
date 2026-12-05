@@ -1,5 +1,7 @@
 # Startup Radar
 
+DEMO VIDEO: https://drive.google.com/drive/folders/195dNus00fLTh4klB-Yc-ik0NuXO9CB9C?usp=sharing
+
 React/Vite frontend, FastAPI backend, and Supabase/PostgreSQL.
 
 ## Local development
