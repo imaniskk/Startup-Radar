@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import "./AccountNavigation.css";
+import NotificationBell from "./NotificationBell";
 
 export default function AccountNavigation() {
   const { user, loading, logOut } = useAuth();
@@ -19,13 +20,17 @@ export default function AccountNavigation() {
     <nav className="account-nav" aria-label="Account">
       {loading ? <span role="status">Loading account…</span> : user ? (
         <>
-          <Link className="account-button account-button-secondary" to="/jobs">Open jobs</Link>
+          <Link className="account-button account-button-secondary" to="/">Discover startups</Link>
           {user.user_metadata?.account_type === "founder" ? (
             <Link className="account-button account-button-secondary" to="/founder/jobs">Manage jobs</Link>
           ) : (
-            <Link className="account-button account-button-secondary" to="/applications">Applications</Link>
+            <>
+              <Link className="account-button account-button-secondary" to="/jobs">Open jobs</Link>
+              <Link className="account-button account-button-secondary" to="/applications">Applications</Link>
+            </>
           )}
           <Link className="account-button account-button-secondary" to="/account">My account</Link>
+          <NotificationBell />
           <button className="account-button account-button-primary" onClick={logout} disabled={busy}>{busy ? "Logging out…" : "Log out"}</button>
         </>
       ) : (
