@@ -23,8 +23,12 @@ export function AuthProvider({ children }) {
           setLoading(false);
         }
       }).data.subscription;
-      const { error: sessionError } = await authClient.auth.getSession();
+      const { data: { session: initialSession }, error: sessionError } = await authClient.auth.getSession();
       if (sessionError) throw sessionError;
+      if (active) {
+        setSession(initialSession);
+        setLoading(false);
+      }
     }).catch((failure) => {
       if (active) {
         setError(failure.message);

@@ -27,6 +27,7 @@ export default function AccountNavigation() {
             <>
               <Link className="account-button account-button-secondary" to="/jobs">Open jobs</Link>
               <Link className="account-button account-button-secondary" to="/applications">Applications</Link>
+              <Link className="account-button account-button-secondary" to="/career-chatbot">Career Chatbot</Link>
             </>
           )}
           <Link className="account-button account-button-secondary" to="/account">My account</Link>

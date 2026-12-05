@@ -14,9 +14,15 @@ React/Vite frontend, FastAPI backend, and Supabase/PostgreSQL.
    ```sh
    backend/.venv/bin/python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
    ```
-7. Start the frontend with `npm run dev` and open the displayed URL.
+8. Start the frontend with `npm run dev` and open the displayed URL.
 
 The frontend defaults to `http://127.0.0.1:8000`. To change it, set `VITE_API_URL` in a root `.env.local` and restart Vite. Update backend CORS origins if hosting the frontend at another origin.
+
+## Career Chatbot
+
+Applicants can open Career Chatbot from the top navigation for application tips and feedback on job postings they provide. It cannot search the web or verify current external job postings, and it does not draft full application answers or submit applications. The feature requires a Gemini API key in `backend/.env`; the key is never sent to the browser.
+
+Chat messages are sent to Gemini to generate replies. Applicants may optionally paste resume or application text and must check the consent box before that text is sent; it is sent only with that message and is not saved by Startup Radar. The chatbot does not access account profiles, uploaded files, or Startup Radar's in-app job openings. AI-generated advice may be inaccurate; applicants should verify job details with the employer.
 
 ## Authentication
 
