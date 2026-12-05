@@ -10,6 +10,7 @@ from httpx import HTTPError
 from postgrest.exceptions import APIError
 from pydantic import BaseModel, ConfigDict, Field, model_validator, field_validator
 from storage3.exceptions import StorageApiError
+from notification_routes import create_notification
 
 from database import supabase
 
@@ -89,7 +90,7 @@ class ApplicationDraft(BaseModel):
 
 class ApplicationDecision(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    status: Literal["pending", "accepted", "rejected"]
+    status: Literal["accepted", "rejected"]
 
 
 def execute(query, message="Unable to load or save job application data. Please try again."):
@@ -255,7 +256,23 @@ def register_job_routes(app: FastAPI, authenticated_account):
             "status": "open",
         }
         rows = execute(client.table("job_opening").insert(row))
-        return rows[0]
+        opening = rows[0]
+        company = startups[0]["name"]
+
+        try:
+            client.rpc(
+                "radar_notify_saved_startup_opening",
+                {
+                    "p_startup_id": str(body.startup_id),
+                    "p_opening_id": str(opening["opening_id"]),
+                    "p_title": opening["title"],
+                    "p_company_name": company,
+                },
+            ).execute()
+        except Exception:
+            pass
+
+        return opening
 
     @app.patch("/founder/openings/{opening_id}")
     def update_opening(opening_id: UUID, body: OpeningStatusUpdate, account=Depends(authenticated_account)):
@@ -293,21 +310,34 @@ def register_job_routes(app: FastAPI, authenticated_account):
     def decide_application(application_id: UUID, body: ApplicationDecision, account=Depends(authenticated_account)):
         client, user = require_role(account, "founder")
         rows = execute(
-            client.table("job_application").select("application_id,opening_id,status")
+            client.table("job_application").select("application_id,opening_id,applicant_id,status")
             .eq("application_id", str(application_id))
         )
         if not rows:
             raise HTTPException(404, "Application not found.")
         if rows[0]["status"] == "draft":
             raise HTTPException(409, "A draft application cannot receive a decision.")
-        get_founder_opening(client, rows[0]["opening_id"], user.id)
-        decided_at = None if body.status == "pending" else datetime.now(timezone.utc).isoformat()
+        if rows[0]["status"] in ("accepted", "rejected"):
+            raise HTTPException(409, "This application decision is final and cannot be changed.")
+        if body.status not in ("accepted", "rejected"):
+            raise HTTPException(400, "Choose accepted or rejected.")
+        opening = get_founder_opening(client, rows[0]["opening_id"], user.id)
+        decided_at = datetime.now(timezone.utc).isoformat()
         updated = execute(
             client.table("job_application").update({"status": body.status, "decided_at": decided_at})
             .eq("application_id", str(application_id))
         )
         if not updated:
             raise HTTPException(404, "Application not found.")
+        if body.status in ("accepted", "rejected"):
+            create_notification(
+                client,
+                user_id=rows[0]["applicant_id"],
+                type=f"application_{body.status}",
+                title=f"Application {body.status} - {opening['title']}",
+                body=f"{opening['company_name']} marked your application as {body.status}.",
+                link="/applications",
+            )
         return updated[0]
 
     @app.get("/applications/mine")
@@ -373,6 +403,15 @@ def register_job_routes(app: FastAPI, authenticated_account):
         )
         if not rows:
             raise HTTPException(409, "This application has already been submitted.")
+        opening = application["opening"]
+        create_notification(
+            client,
+            user_id=opening["founder_id"],
+            type="application_submitted",
+            title=f"New application for {opening['title']}",
+            body=f"{opening.get('company_name') or 'Your company'} received a new application.",
+            link="/founder/jobs",
+        )
         return rows[0]
 
     @app.get("/applications/{application_id}/documents")
