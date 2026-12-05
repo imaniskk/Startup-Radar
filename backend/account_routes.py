@@ -74,6 +74,22 @@ def insert_once(client, table, row):
     return {"ok": True}
 
 
+def insert_follow_once(client, follower_id, followed_id):
+    try:
+        client.table("profile_follow").insert({
+            "follower_id": follower_id,
+            "followed_id": followed_id,
+        }).execute()
+    except APIError as exc:
+        if exc.code == "23505":
+            return
+        if exc.code == "23503":
+            raise HTTPException(404, "Profile not found.") from None
+        raise HTTPException(503, "Unable to follow this profile. Please try again.") from None
+    except HTTPError:
+        raise HTTPException(503, "Unable to reach the database. Please try again.") from None
+
+
 def register_account_routes(app, authenticated_account):
     @app.get("/industries")
     def industries():
@@ -92,6 +108,45 @@ def register_account_routes(app, authenticated_account):
         if not rows:
             raise HTTPException(404, "Candidate profile not found.")
         return rows[0]
+
+    @app.get("/profiles/{user_id}/follow-counts")
+    def profile_follow_counts(user_id: UUID):
+        rows = execute(supabase.rpc("profile_follow_counts", {"profile_id": str(user_id)})) or []
+        if not rows:
+            return {"followers_count": 0, "following_count": 0}
+        return rows[0]
+
+    @app.get("/account/follows/{user_id}")
+    def follow_status(user_id: UUID, account=Depends(authenticated_account)):
+        client, user = account
+        rows = execute(
+            client.table("profile_follow")
+            .select("followed_id")
+            .eq("follower_id", str(user.id))
+            .eq("followed_id", str(user_id))
+        )
+        return {"following": bool(rows)}
+
+    @app.put("/account/follows/{user_id}")
+    def follow_profile(user_id: UUID, account=Depends(authenticated_account)):
+        client, user = account
+        if str(user.id) == str(user_id):
+            raise HTTPException(400, "You cannot follow your own profile.")
+        insert_follow_once(client, str(user.id), str(user_id))
+        return {"following": True}
+
+    @app.delete("/account/follows/{user_id}")
+    def unfollow_profile(user_id: UUID, account=Depends(authenticated_account)):
+        client, user = account
+        if str(user.id) == str(user_id):
+            raise HTTPException(400, "You cannot follow your own profile.")
+        execute(
+            client.table("profile_follow")
+            .delete()
+            .eq("follower_id", str(user.id))
+            .eq("followed_id", str(user_id))
+        )
+        return {"following": False}
 
     @app.get("/account/interests")
     def interests(account=Depends(authenticated_account)):

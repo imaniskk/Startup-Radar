@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthProvider";
 import { apiRequest } from "../lib/api";
 import founderAvatar from "../assets/applicant-creature-avatar.png";
+import FollowButton from "../components/FollowButton";
 import "./ProfilePage.css";
 
 function safeHttpsUrl(value, requiredHost) {
@@ -50,7 +51,7 @@ function OpenRoles({ roles }) {
 
 export default function FounderProfilePage() {
   const { userId } = useParams();
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const ownProfile = user?.id === userId;
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState("");
@@ -82,6 +83,7 @@ export default function FounderProfilePage() {
                   {profile.phone && <span>{profile.phone}</span>}
                   {linkedIn && <a href={linkedIn} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
                 </div>
+                <FollowButton profileId={userId} token={session?.access_token} ownProfile={ownProfile} />
                 {ownProfile && <Link className="account-button account-button-secondary profile-edit-button" to="/account/edit">Edit profile & account</Link>}
               </div>
               {(profile.bio || ownProfile) && <div className="profile-about">

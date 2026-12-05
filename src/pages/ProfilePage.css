@@ -51,6 +51,17 @@
 
 .profile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 
+.profile-follow { margin-top: 18px; }
+.profile-follow-counts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 12px; color: var(--text-muted); font-size: 13px; }
+.profile-follow-counts strong { color: var(--heading-color); }
+.follow-button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 8px 14px; border: 1px solid var(--heading-color); border-radius: 999px; background: var(--heading-color); color: white !important; font: inherit; font-size: 13px; font-weight: bold; text-decoration: none; cursor: pointer; }
+.follow-button:hover { filter: brightness(.95); text-decoration: none !important; }
+.follow-button:disabled { opacity: .65; cursor: wait; }
+.follow-button.follow-login { background: white; color: var(--heading-color) !important; }
+.follow-error { margin: 8px 0; color: #a11; font-size: 13px; }
+.profile-follow [role="alert"] p { margin: 4px 0; }
+.profile-follow [role="alert"] button { color: var(--heading-color); }
+
 @media (max-width: 700px) {
   .profile-intro { grid-template-columns: 88px minmax(0, 1fr); gap: 20px; padding: 24px; }
   .profile-avatar { width: 80px; height: 80px; }
