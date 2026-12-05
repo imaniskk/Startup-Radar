@@ -9,7 +9,8 @@ React/Vite frontend, FastAPI backend, and Supabase/PostgreSQL.
 3. Copy `backend/.env.example` to `backend/.env` and supply your Supabase URL and publishable key. Never commit `.env` files.
 4. Apply the account migration once; see [account schema setup](backend/migrations/README.md). Do not rerun an already applied migration.
 5. After the account and applicant tables exist, apply `backend/migrations/20261109_04_job_applications.sql` once in the Supabase SQL Editor as postgres. This creates the job/application tables, RLS policies, and private PDF bucket. Do not rerun an already applied migration.
-6. Start the backend from the repository root:
+6. Apply `backend/migrations/20261204_01_profile_follows.sql` once in the Supabase SQL Editor as postgres. This creates the follow table, row-level security policies, and public follow-count function. Do not rerun an already applied migration.
+7. Start the backend from the repository root:
    ```sh
    backend/.venv/bin/python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
    ```
@@ -65,7 +66,7 @@ Manual end-to-end checks with test accounts:
 
 ## Applicant account features
 
-The account page supports profile editing, email/password changes, industry interests, saved startups, and education/experience entries. Public profiles are available at `/applicants/<user UUID>` and can be viewed while logged out. Applicants can view their job-application history at `/applications`.
+The account page supports profile editing, email/password changes, industry interests, saved startups, education/experience entries, and following other applicants and founders. Public profiles are available at `/applicants/<user UUID>` and can be viewed while logged out. Applicants can view their job-application history at `/applications`.
 
 Account endpoints (Bearer authentication required unless marked public):
 

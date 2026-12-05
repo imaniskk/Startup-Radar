@@ -19,7 +19,7 @@ class JobRouteValidationTests(unittest.TestCase):
     def test_opening_fields_are_trimmed_and_question_ids_are_unique(self):
         question_id = uuid4()
         opening = OpeningInput(
-            company_name="  Acme  ",
+            startup_id=uuid4(),
             title="  Engineer  ",
             description="  Build things  ",
             questions=[{
@@ -29,12 +29,12 @@ class JobRouteValidationTests(unittest.TestCase):
                 "required": True,
             }],
         )
-        self.assertEqual(opening.company_name, "Acme")
+        self.assertEqual(opening.title, "Engineer")
         self.assertEqual(opening.questions[0].label, "Why this role?")
 
         with self.assertRaises(ValidationError):
             OpeningInput(
-                company_name="Acme",
+                startup_id=uuid4(),
                 title="Engineer",
                 description="Build things",
                 questions=[

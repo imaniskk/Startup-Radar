@@ -5,6 +5,7 @@ import { apiRequest } from "../lib/api";
 import useAccountList from "../lib/useAccountList";
 import { EntryContent } from "../components/CareerEntries";
 import SavedStartups from "../components/SavedStartups";
+import FollowButton from "../components/FollowButton";
 import applicantAvatar from "../assets/applicant-creature-avatar.png";
 import "./ProfilePage.css";
 
@@ -59,6 +60,7 @@ export default function PublicProfilePage() {
                   {profile.phone && <span>{profile.phone}</span>}
                   {linkedIn && <a href={linkedIn} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
                 </div>
+                <FollowButton profileId={userId} token={session?.access_token} ownProfile={ownProfile} />
                 {ownProfile && <Link className="account-button account-button-secondary profile-edit-button" to="/account/edit">Edit profile & account</Link>}
               </div>
               {(profile.bio || ownProfile) && <div className="profile-about">
