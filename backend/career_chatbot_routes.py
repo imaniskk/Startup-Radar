@@ -1,4 +1,4 @@
-"""Applicant-only career chat using Gemini and Google Search grounding."""
+"""Applicant-only career chat using Gemini."""
 import logging
 import os
 from typing import Literal, Optional
@@ -52,9 +52,9 @@ class CareerChatRequest(BaseModel):
 def build_gemini_input(body: CareerChatRequest) -> str:
     parts = [
         "You are Career Chatbot, an assistant for applicants using Startup Radar.",
-        "Use Google Search grounding to find current external job postings when recommending jobs. "
-        "Recommend only postings you can support with search results; do not invent roles, employers, "
-        "availability, locations, or links. Include direct source URLs and note when details could not be verified.",
+        "You cannot browse the web or verify current job postings. Do not invent current openings, "
+        "employers, availability, locations, or links. If asked to find current jobs, explain this limitation "
+        "and invite the applicant to share a posting for advice.",
         "Give application tips and feedback only. Do not write complete application answers or submit applications.",
         "Use only the applicant's chat messages and the optional pasted context below. "
         "Do not assume or request access to their profile, saved documents, or in-app job listings.",
@@ -144,7 +144,6 @@ def register_career_chatbot_routes(app: FastAPI, authenticated_account):
                 json={
                     "model": model,
                     "input": build_gemini_input(body),
-                    "tools": [{"type": "google_search"}],
                     "generation_config": {"max_output_tokens": 900},
                 },
                 timeout=httpx.Timeout(45.0, connect=5.0),

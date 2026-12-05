@@ -7,7 +7,7 @@ import "./CareerChatbotPage.css";
 const welcomeMessage = {
   id: "welcome",
   role: "assistant",
-  content: "Hi! Tell me what roles and locations you’re interested in, and I can look for current external job postings or offer application tips.",
+  content: "Hi! Tell me about a role or application, and I can offer practical tips. I can’t search for or verify current job postings, but you can share a posting for feedback.",
   citations: [],
 };
 
@@ -81,7 +81,7 @@ export default function CareerChatbotPage() {
     <main className="career-chat-page">
       <header className="career-chat-header">
         <h1>Career Chatbot</h1>
-        <p>Find external job postings and get practical application tips. It won’t write or submit applications for you.</p>
+        <p>Get practical application tips or feedback on a job posting you share. This chatbot can’t search for current openings, and it won’t write or submit applications for you.</p>
         <p className="career-chat-privacy">
           Chat messages are sent to Google Gemini. Pasted resume or application text is optional and is sent only when you consent for that message.
         </p>
@@ -106,7 +106,7 @@ export default function CareerChatbotPage() {
               )}
             </article>
           ))}
-          {sending && <p className="career-chat-status" role="status">Searching and preparing a response…</p>}
+          {sending && <p className="career-chat-status" role="status">Preparing a response…</p>}
           <div ref={chatEndRef} />
         </div>
 
@@ -140,7 +140,7 @@ export default function CareerChatbotPage() {
             required
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            placeholder="For example: Find entry-level product design jobs in Boston."
+            placeholder="For example: What should I highlight when applying for a product design role?"
           />
           {error && <p className="career-chat-error" role="alert">{error}</p>}
           <button className="account-button account-button-primary" type="submit" disabled={sending || !message.trim()}>

@@ -2,14 +2,21 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
+from fastapi import FastAPI
 from pydantic import ValidationError
 
 os.environ.setdefault("SUPABASE_URL", "https://example.supabase.co")
 os.environ.setdefault("SUPABASE_KEY", "sb_publishable_test")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from career_chatbot_routes import CareerChatRequest, build_gemini_input, parse_gemini_response
+from career_chatbot_routes import (
+    CareerChatRequest,
+    build_gemini_input,
+    parse_gemini_response,
+    register_career_chatbot_routes,
+)
 
 
 class CareerChatbotTests(unittest.TestCase):
@@ -31,6 +38,26 @@ class CareerChatbotTests(unittest.TestCase):
         self.assertIn("Current applicant message:", prompt)
         self.assertNotIn("Applicant-provided resume/application text", prompt)
         self.assertIn("Do not assume or request access to their profile", prompt)
+        self.assertIn("cannot browse the web", prompt)
+        self.assertIn("Do not invent current openings", prompt)
+
+    def test_chatbot_calls_gemini_without_search_tools(self):
+        app = FastAPI()
+        register_career_chatbot_routes(app, lambda: None)
+        endpoint = next(route.endpoint for route in app.routes if route.path == "/career-chatbot/message")
+        response = Mock(is_error=False)
+        response.json.return_value = {"output_text": "Share a posting and I can offer feedback."}
+
+        with patch.dict(
+            os.environ,
+            {"GEMINI_API_KEY": "test-key", "GEMINI_MODEL": "gemini-3.5-flash-lite"},
+        ), patch("career_chatbot_routes.require_role"), patch(
+            "career_chatbot_routes.httpx.post", return_value=response
+        ) as post:
+            endpoint(CareerChatRequest(message="Find jobs."), account=(None, None))
+
+        payload = post.call_args.kwargs["json"]
+        self.assertNotIn("tools", payload)
 
     def test_response_extracts_unique_http_citations(self):
         result = parse_gemini_response({
