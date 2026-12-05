@@ -80,7 +80,12 @@ export default function PublicProfilePage() {
         <PersonalInterests key={userId} token={session.access_token} />
       </div>}
       {!ownProfile && profile && <div className="profile-owner-layout">
-        <section className="profile-panel profile-saved"><h2>Saved startups</h2>{profile.saved_startups?.length ? <ul className="account-list">{profile.saved_startups.map((startup) => <li key={startup.startup_id}><h3>{startup.name || "Startup"}</h3><p>{startup.description}</p><p>{[startup.location, startup.funding_round].filter(Boolean).join(" · ")}</p></li>)}</ul> : <p className="profile-empty">No saved startups yet.</p>}</section>
+        <section className="profile-panel profile-saved"><h2>Saved startups</h2>{profile.saved_startups?.length ? <ul className="account-list">{profile.saved_startups.map((startup) => <li key={startup.startup_id}>
+          <h3>
+            <Link to={`/startups/${startup.startup_id}`}>
+              {startup.name || "Startup"}
+            </Link>
+          </h3><p>{startup.description}</p><p>{[startup.location, startup.funding_round].filter(Boolean).join(" · ")}</p></li>)}</ul> : <p className="profile-empty">No saved startups yet.</p>}</section>
         <section className="profile-panel"><h2>Interests</h2>{profile.interests?.length ? <div className="interest-tags">{profile.interests.map((industry) => <span key={industry.industry_id}>{industry.name}</span>)}</div> : <p className="profile-empty">No interests listed.</p>}</section>
       </div>}
       {profile && <div className="profile-history">

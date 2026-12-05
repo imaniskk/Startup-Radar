@@ -1,10 +1,11 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthProvider";
 import { apiRequest } from "../lib/api";
 import "./StartupPage.css";
 import "./ProfilePage.css";
 import founderAvatar from "../assets/applicant-creature-avatar.png"
+import useSavedStartups from "../auth/useSavedStartups";
 
 function safeHttpsUrl(value) {
   try {
@@ -25,6 +26,16 @@ export default function StartupPage() {
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [openings, setOpenings] = useState([]);
+
+  const { savedStartups, savedLoading, savingId, toggleSaved, savedError } = useSavedStartups(session);
+  const isSaved = savedStartups.includes(startupId);
+
+  const navigate = useNavigate();
+
+  function goBack() {
+    if (window.history.length > 1) navigate(-1);
+    else navigate("/");
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -76,7 +87,9 @@ export default function StartupPage() {
 
   return (
     <main className="startup-page">
-      <Link to="/" className="startup-back">← Discover startups</Link>
+      <button type="button" className="startup-back" onClick={goBack}>
+        ← Back
+      </button>
       {error ? (
         <div role="alert">
           <p>{error}</p>
@@ -107,6 +120,29 @@ export default function StartupPage() {
                 <p className="startup-meta">Location and funding not listed yet.</p>
               )}
             </div>
+            {user && !isOwner && (
+              <div className="startup-actions">
+                <button
+                  type="button"
+                  className={`account-button ${isSaved ? "account-button-primary" : "account-button-secondary"}`}
+                  disabled={savedLoading || savingId !== null}
+                  onClick={() => toggleSaved(startup.startup_id)}
+                  aria-pressed={isSaved}
+                >
+                  {savingId === startup.startup_id
+                    ? "Saving…"
+                    : isSaved
+                      ? "♥ Saved"
+                      : "♡ Save startup"}
+                </button>
+              </div>
+            )}
+            {!user && (
+              <p className="startup-meta">
+                <Link to="/login">Log in</Link> to save this startup.
+              </p>
+            )}
+            {savedError && <p role="alert">{savedError}</p>}
             {isOwner && (
               <div className="startup-actions">
                 <Link className="account-button account-button-primary" to={postJobTo}>

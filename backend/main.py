@@ -16,6 +16,7 @@ from career_chatbot_routes import register_career_chatbot_routes
 from founder_routes import register_founder_routes
 from job_routes import register_job_routes
 from startup_directory_routes import is_demo_startup, register_startup_directory_routes
+from notification_routes import register_notification_routes
 
 app = FastAPI()
 logger = logging.getLogger(__name__)
@@ -199,6 +200,7 @@ def update_profile(body: ProfileUpdate, account=Depends(authenticated_account)):
 
 
 register_account_routes(app, authenticated_account)
+register_notification_routes(app, authenticated_account)
 register_career_chatbot_routes(app, authenticated_account)
 register_founder_routes(app, authenticated_account)
 register_job_routes(app, authenticated_account)

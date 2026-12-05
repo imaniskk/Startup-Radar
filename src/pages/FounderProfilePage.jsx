@@ -103,7 +103,7 @@ export default function FounderProfilePage() {
           <section className="profile-panel profile-saved" key={startup.startup_id} aria-labelledby={`startup-${startup.startup_id}`}>
             <div className="profile-section-heading">
               <h2 id={`startup-${startup.startup_id}`}>
-                <Link to={`/startups/${startup.startup_id}`} className="profile-text-link">
+                <Link to={`/startups/${startup.startup_id}`}>
                   {startup.name}
                 </Link>
               </h2>

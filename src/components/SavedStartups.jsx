@@ -1,4 +1,4 @@
-import { useOutletContext } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 
 export default function SavedStartups() {
   const { savedEntries, savedLoading, savedError, savingId, toggleSaved, retrySaved } = useOutletContext();
@@ -12,7 +12,11 @@ export default function SavedStartups() {
       <ul className="account-list">
         {savedEntries.map(({ startup_id, startup }) => (
           <li key={startup_id}>
-            <h3>{startup?.name || "Startup unavailable"}</h3>
+            <h3>
+              <Link to={`/startups/${startup_id}`}>
+                {startup?.name || "Startup unavailable"}
+              </Link>
+            </h3>
             {startup && <><p>{startup.description}</p><p>{startup.location} · {startup.funding_round || "Funding not listed"}</p></>}
             <button className="account-button account-button-secondary" disabled={savingId !== null || savedLoading} onClick={() => toggleSaved(startup_id)}>{savingId === startup_id ? "Removing…" : "Remove from saved"}</button>
           </li>

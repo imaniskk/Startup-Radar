@@ -54,8 +54,11 @@ export default function ApplicationsPage() {
               <p className={`application-status status-${application.status}`}>{statusLabels[application.status] || application.status}</p>
               <p className="job-company">{opening?.company_name || "Startup"}</p>
               <h2>{opening?.title || "Job opening"}</h2>
-              <p>Started {new Date(application.created_at).toLocaleDateString()}</p>
-              {application.submitted_at && <p>Submitted {new Date(application.submitted_at).toLocaleDateString()}</p>}
+              {application.status === "draft" ? (
+                <p>Started {new Date(application.created_at).toLocaleDateString()}</p>
+              ) : application.submitted_at ? (
+                <p>Submitted {new Date(application.submitted_at).toLocaleDateString()}</p>
+              ) : null}
               {application.decided_at && <p>Decision updated {new Date(application.decided_at).toLocaleDateString()}</p>}
               {opening && application.status === "draft" && opening.status === "open" && (
                 <Link className="account-button account-button-primary" to={`/jobs/${application.opening_id}`}>Continue draft</Link>
